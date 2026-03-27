@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ncii 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:linear-gradient(135deg,#ffd6e0,#ff9eb5);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  overflow:hidden;
+}
+
+.container{
+  max-width:500px;
+}
+
+/* text */
+.text{
+  font-size:20px;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* buttons */
+.buttons{
+  margin-top:30px;
+  display:none;
+}
+
+.btn{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  margin:10px;
+  cursor:pointer;
+  font-size:16px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.1);
+}
+
+.pink{
+  background:#ff4f7a;
+}
+
+.purple{
+  background:#a66cff;
+}
+
+/* result */
+.result{
+  margin-top:20px;
+  display:none;
+  font-size:18px;
+}
+
+
+/* hearts explosion */
+.heart{
+  position:absolute;
+  color:#ff4f7a;
+  font-size:20px;
+  animation:boom 1s ease forwards;
+}
+
+@keyframes boom{
+  to{
+    transform:translateY(-100px) scale(1.5);
+    opacity:0;
+  }
+}
+
+/* sparkle */
+.spark{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:fade 1s forwards;
+}
+
+@keyframes fade{
+  to{opacity:0; transform:scale(2);}
+}
+
+/* footer */
+footer{
+  position:fixed;
+  bottom:10px;
+  width:100%;
+  font-size:12px;
+  opacity:0.5;
+}
+</style>
+</head>
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+<div class="container">
+
+  <div id="text" class="text"></div>
+
+  <div id="buttons" class="buttons">
+    <button class="btn pink" onclick="answer()">aku mau 💗</button>
+    <button class="btn purple" onclick="answer()">aku juga mau 🙂</button>
+  </div>
+
+  <div id="result" class="result"></div>
+
+</div>
+
+<footer>created by kholid</footer>
+
+<script>
+// story
+const lines = [
+  "ncii 🙂",
+  "",
+  "aku ga jago soal ini jujur aja",
+  "",
+  "tapi aku tau satu hal",
+  "",
+  "aku nyaman sama kamu",
+  "",
+  "dan itu bukan hal yang gampang aku rasain",
+  "",
+  "...",
+  "",
+  "jadi aku mau jujur aja sekarang",
+  "",
+  "aku pengen kamu jadi lebih dari sekadar kenalan",
+  "",
+  "dan aku pengen jalanin itu sama kamu",
+  "",
+  "tapi...",
+  "",
+  "kalau kamu belum siap sekarang",
+  "gapapa kok 🙂",
+  "",
+  "aku ga kemana-mana",
+  "",
+  "aku bisa nunggu",
+  "sampai kamu bener-bener yakin",
+  "",
+  "jadi...",
+  "",
+  "kamu mau ga?"
+];
+let i=0;
+const textEl=document.getElementById("text");
+const buttons=document.getElementById("buttons");
+const result=document.getElementById("result");
+
+function showLine(){
+  if(i<lines.length){
+    textEl.classList.remove("show");
+    setTimeout(()=>{
+      textEl.innerHTML=lines[i];
+      textEl.classList.add("show");
+      i++;
+      setTimeout(showLine,2200);
+    },400);
+  }else{
+    buttons.style.display="block";
+  }
+}
+
+// klik jawaban
+function answer(){
+  buttons.style.display="none";
+  result.style.display="block";
+
+  // teks hasil
+  result.innerHTML="hehe… aku seneng banget ncii 💗<br>aku chat kamu ya sekarang 🙂";
+
+  // efek hati
+  for(let i=0;i<20;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💗";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="60%";
+    document.body.appendChild(h);
+  }
+
+  // sparkle
+  for(let i=0;i<15;i++){
+    let s=document.createElement("div");
+    s.className="spark";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    document.body.appendChild(s);
+  }
+
+  // redirect WA
+  setTimeout(()=>{
+    window.location.href="https://wa.me/6281382754575";
+  },2500);
+}
+
+showLine();
+</script>
+
+</body>
+</html>
